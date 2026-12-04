@@ -1,0 +1,43 @@
+[project]
+name = "slaser-workspace"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = ["slaser-core"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["core"]
+
+[tool.uv.sources]
+slaser-core = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-cov>=5",
+  "hypothesis>=6",
+  "mypy>=1.11",
+  "ruff>=0.6",
+  "types-PyYAML",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+
+[tool.mypy]
+files = ["core/src"]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests"]
+addopts = "-q"
+
+[tool.ruff.lint.isort]
+known-first-party = ["slaser_core"]
