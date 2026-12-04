@@ -1,0 +1,32 @@
+# Valores de partida. Los definitivos salen de `slaser calibrate material`.
+pla_oscuro:
+  power_pct: 30
+  speed_mm_min: 1500
+  passes: 1
+  line_mm: 0.1
+  focus_mm: 0
+  air: true
+  dither: floyd
+carton:
+  power_pct: 40
+  speed_mm_min: 2500
+  passes: 1
+  line_mm: 0.12
+  focus_mm: 0
+  air: true
+  dither: floyd
+contrachapado_3mm_grabado:
+  power_pct: 35
+  speed_mm_min: 2000
+  passes: 1
+  line_mm: 0.1
+  focus_mm: 0
+  air: true
+  dither: floyd
+contrachapado_3mm_corte:
+  power_pct: 100
+  speed_mm_min: 200
+  passes: 4
+  focus_mm: -1.5
+  air: true
+  dither: none
