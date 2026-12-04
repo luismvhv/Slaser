@@ -17,7 +17,7 @@ def _machine_dict() -> dict[str, object]:
             "z_max_mm": 270,
         },
         "laser": {
-            "offset": {"x_mm": -58, "y_mm": 0},
+            "offset": {"x_mm": 58, "y_mm": 0},
             "h_mm": 2,
             "f_mm": 7,
             "s_max": 255,
@@ -40,12 +40,19 @@ def test_repo_profiles_load() -> None:
     assert materials.get("pla_oscuro").power_pct == 30
 
 
-def test_reachable_area_with_negative_x_offset() -> None:
+def test_reachable_area_with_laser_right_of_nozzle() -> None:
     area = Machine.model_validate(_machine_dict()).laser_reachable_area()
-    assert (area.x.min_mm, area.x.max_mm) == (0, 162)
+    assert (area.x.min_mm, area.x.max_mm) == (58, 220)
     assert (area.y.min_mm, area.y.max_mm) == (0, 220)
     assert area.contains(100, 100)
-    assert not area.contains(170, 100)
+    assert not area.contains(40, 100)
+
+
+def test_reachable_area_with_laser_left_of_nozzle() -> None:
+    data = _machine_dict()
+    data["laser"]["offset"]["x_mm"] = -58  # type: ignore[index]
+    area = Machine.model_validate(data).laser_reachable_area()
+    assert (area.x.min_mm, area.x.max_mm) == (0, 162)
 
 
 def test_rejects_focus_without_nozzle_clearance() -> None:

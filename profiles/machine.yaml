@@ -6,8 +6,8 @@ bed:
   y: {min_mm: 0, max_mm: 220}
   z_max_mm: 270
 laser:
-  # PENDIENTE: Luis midió 58 mm; falta confirmar eje y signo (láser a la izquierda => x negativo).
-  offset: {x_mm: -58.0, y_mm: 0.0}
+  # Medido por Luis (2026-12-04): láser 58 mm a la derecha de la boquilla, mirando la máquina de frente.
+  offset: {x_mm: 58.0, y_mm: 0.0}
   h_mm: 2.0          # punta de la boquilla de aire sobre la punta de la boquilla del hotend
   f_mm: 7.0          # foco bajo la punta del láser; medir con `slaser calibrate focus`
   s_max: 255

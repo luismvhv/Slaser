@@ -1,6 +1,6 @@
 # 0003. Cómo usar Rayforge sin GTK
 
-Fecha: 2026-12-04 · Estado: propuesta (falta probarlo en el sistema operativo de Luis y dentro del Python de Orca)
+Fecha: 2026-12-04 · Estado: propuesta (falta probarlo en Windows dentro del Python de Orca)
 
 ## Contexto
 
@@ -27,6 +27,7 @@ Se importan sin GTK, entre otros: `rayforge.pipeline` (pipeline, stages, transfo
 
 Opción 2 como backend `rayforge`, detrás de la interfaz `LaserEngine`, y el backend `native` mínimo como respaldo. Se confirma cuando:
 
-- [ ] la prueba se repite en el sistema operativo de Luis;
+- [x] hay wheels para Windows x64 de todas las dependencias nativas que necesita sin GTK: `raygeo` 1.76.0 y `raydriver` 1.3.2 (las versiones que fija Rayforge 1.14.0), `pycairo`, `pyvips-binary`, `vtracer` y `opencv-python` (comprobado en PyPI el 2026-12-04);
+- [ ] la prueba de importación se repite en Windows (Luis usa Windows);
 - [ ] se localiza en Rayforge la API sin interfaz que genera las operaciones (raster, contorno) para un *workpiece* y se codifica en Marlin;
 - [ ] el plugin de prueba confirma que Orca permite lanzar un proceso desde el paso `psGCodePostProcess`.
